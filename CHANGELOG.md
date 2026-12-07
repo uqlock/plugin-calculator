@@ -6,6 +6,8 @@ All notable changes to this plugin are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
 ### Added
 
 - Type `=` and the calculation, without the `calc` keyword (needs a browser with
