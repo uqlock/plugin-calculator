@@ -2,26 +2,27 @@
 
 # Calculator
 
-Answers in the address bar of [Nyzuri Browser](https://github.com/uqlock/browser):
+Answers in the address bar of [Nyzuri Browser](https://github.com/uqlock/browser),
+after `=` (or the keyword `calc`):
 arithmetic, units, percentages, currencies, dates and number bases, written the way you
 would say them, in English or Spanish. Choose an answer to copy it.
 
 | You type | You get |
 |---|---|
-| `calc 240 + 15%` | 276 |
-| `calc 15% de 240` | 36 |
-| `calc 2^64` | 18,446,744,073,709,551,616 (exact) |
-| `calc 60 km / 2 h` | 30 km/h |
-| `calc 5 kg * 9.81 m/s^2 in N` | 49.05 N |
-| `calc 1/2 cup in ml` | 118.29411825 mL |
-| `calc 2 h 30 min in min` | 150 min |
-| `calc 100 °F in °C` | 37.7777777778°C |
-| `calc 20 usd in eur` | the amount at today's reference rate |
-| `calc días hasta 2027-01-01` | the days left |
-| `calc hoy + 3 semanas` | the date |
-| `calc 255 in hex` | 0xFF |
-| `calc 2026 in roman` | MMXXVI |
-| `calc cuánto es 20 dividido entre 4` | 5 |
+| `= 240 + 15%` | 276 |
+| `= 15% de 240` | 36 |
+| `= 2^64` | 18,446,744,073,709,551,616 (exact) |
+| `= 60 km / 2 h` | 30 km/h |
+| `= 5 kg * 9.81 m/s^2 in N` | 49.05 N |
+| `= 1/2 cup in ml` | 118.29411825 mL |
+| `= 2 h 30 min in min` | 150 min |
+| `= 100 °F in °C` | 37.7777777778°C |
+| `= 20 usd in eur` | the amount at today's reference rate |
+| `= días hasta 2027-01-01` | the days left |
+| `= hoy + 3 semanas` | the date |
+| `= 255 in hex` | 0xFF |
+| `= 2026 in roman` | MMXXVI |
+| `= cuánto es 20 dividido entre 4` | 5 |
 
 ## What it understands
 
@@ -46,14 +47,24 @@ alone.
 
 ## Privacy
 
-- `omnibox.keyword`: the plugin sees only what you type after its keyword, never
-  anything else you type in the address bar, and nothing from private tabs.
+- `omnibox.keyword`: the plugin sees only what you type after `=` or its keyword,
+  never anything else you type in the address bar, and nothing from private tabs.
 - `clipboard.write`: to copy the answer you choose, only when you choose it.
 - `net:api.frankfurter.dev` (optional): exchange rates are the European Central
   Bank's reference rates, served by [Frankfurter](https://frankfurter.dev). They are
   fetched once per session, the first time you type a currency, and the request
   carries nothing you typed. Without this permission everything except currencies
   works.
+- `omnibox.suggest` (optional, off until you turn it on): answers while you type,
+  without `=`, as in other browsers' address bars. The plugin then sees everything
+  you type in the address bar outside private tabs and protected containers, and the
+  browser asks you to confirm by holding the button. It stores nothing you type (it
+  holds only the answers last shown, in memory, to copy them), answers only
+  calculations (a bare number such as `2024` gets no answer), and the browser never
+  puts its answer where Enter goes: Enter still opens or searches what you typed. If you also
+  allowed exchange rates, it could in principle send what you type to
+  api.frankfurter.dev; it sends only the request for the day's rates (`fetchRates` in
+  `src/logic.ts`, the address in `src/rates.ts`).
 
 ## Install
 

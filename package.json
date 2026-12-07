@@ -1,6 +1,6 @@
 {
   "name": "@uqlock/plugin-calculator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Answers in the address bar",
   "license": "MIT OR Apache-2.0",
@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@types/node": "24.19.4",
-    "@uqlock/widgets": "0.1.0",
+    "@uqlock/widgets": "0.2.0",
     "typescript": "7.0.2"
   }
 }

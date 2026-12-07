@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { answer, fraction, type Options } from "../src/engine.ts";
+import { answer, fraction, isBareNumber, type Options } from "../src/engine.ts";
 
 // 2026-12-07 as UTC midnight, in seconds.
 const TODAY = Date.UTC(2026, 11, 7) / 1000;
@@ -170,4 +170,13 @@ test("a unit before a number is no product, and alternatives stay readable", () 
   assert.ok(rows.length <= 4);
   assert.ok(!rows.some((r) => r.title.includes("km") || r.title.includes("mi")), rows.map((r) => r.title).join());
   assert.deepEqual(answer("100 usd", options).rows.map((r) => r.title), ["= 100.00 USD", "= 80.00 EUR", "= 66.67 GBP"]);
+});
+
+test("a bare number is not a calculation, anything with an operator, unit or word is", () => {
+  for (const text of ["2024", " 15 ", "-3", "+7", "1,234.5", "1.234,5", "1 000 000", "3 141"]) {
+    assert.equal(isBareNumber(text), true, text);
+  }
+  for (const text of ["2+2", "15%", "5 km", "2^10", "iphone 15", "15 de 240", "0x1f", "", "pi", "1e3"]) {
+    assert.equal(isBareNumber(text), false, text);
+  }
 });

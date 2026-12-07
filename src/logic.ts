@@ -3,7 +3,7 @@
 // copies the answer the user chooses.
 
 import { getConfig, log, logic, net, onCommand, onOmniboxInput, request, suggest } from "@uqlock/widgets";
-import { answer, MAX_ROWS, type Row } from "./engine.ts";
+import { answer, isBareNumber, MAX_ROWS, type Row } from "./engine.ts";
 import { parseRates, RATES_URL, utf8 } from "./rates.ts";
 
 let separators: "en" | "es" = "en";
@@ -58,12 +58,18 @@ async function show(input: number, text: string): Promise<void> {
   shown = result.rows;
   await suggest(
     input,
-    result.rows.map((r, i) => ({ title: r.title, detail: r.detail, key: `copy-${i}` })),
+    result.rows.map((r, i) => ({ title: r.title, detail: r.detail, key: `copy-${i}`, score: r.score })),
   );
 }
 
-onOmniboxInput(({ input, text }) => {
+onOmniboxInput(({ input, text, mode }) => {
   latest = input;
+  // In live mode the plugin sees every search; a bare number is not a question for it.
+  if (mode === "live" && isBareNumber(text)) {
+    shown = [];
+    suggest(input, []).catch((e: unknown) => log("error", `cannot answer: ${e instanceof Error ? e.message : String(e)}`));
+    return;
+  }
   show(input, text).catch((e: unknown) => log("error", `cannot answer: ${e instanceof Error ? e.message : String(e)}`));
 });
 

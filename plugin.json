@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "com.uqlock.calculator",
   "name": "Calculator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "api": 1,
   "description": "Answers in the address bar: 15% of 240, 5 km in miles, 100 °F in °C, 2^64, 20 usd in eur, days until 2027-01-01, 255 in hex. English and Spanish. Choose an answer to copy it.",
   "publisher": { "name": "uqLock", "url": "https://github.com/uqlock" },
@@ -11,11 +11,11 @@
   "logic": { "module": "build/logic.js", "memory_mib": 8 },
   "capabilities": {
     "required": ["omnibox.keyword", "clipboard.write"],
-    "optional": ["net:api.frankfurter.dev"]
+    "optional": ["net:api.frankfurter.dev", "omnibox.suggest"]
   },
   "storage": { "mode": "session" },
   "contributes": {
-    "omnibox": { "keyword": "calc" },
+    "omnibox": { "keyword": "calc", "prefix": "=" },
     "commands": [
       { "id": "copy-0", "title": "Copy the answer" },
       { "id": "copy-1", "title": "Copy the second answer" },

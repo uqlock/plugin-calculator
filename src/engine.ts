@@ -231,3 +231,11 @@ function rows(text: string, options: Options): Row[] {
   }
   return out;
 }
+
+/**
+ * Whether `text` is only a number (digits with an optional sign, decimal mark and group
+ * separators): something people search for, not a calculation to answer while they type.
+ */
+export function isBareNumber(text: string): boolean {
+  return /^[-+]?\d[\d.,_\s  ]*$/.test(text.trim());
+}
