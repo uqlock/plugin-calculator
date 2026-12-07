@@ -1,0 +1,6 @@
+{
+  "settings": [
+    { "key": "separators", "type": "enum", "label": "Numbers", "default": "en",
+      "options": [{ "value": "en", "label": "1,234.5" }, { "value": "es", "label": "1.234,5" }] }
+  ]
+}
