@@ -1,0 +1,23 @@
+# The cover and screenshots of com.uqlock.calculator in the marketplace: crops of the browser's
+# own screen with the plugin at work (marketmaker media set, or add --media).
+cover = "cover.webp"
+
+[[screenshots]]
+file = "screenshots/1.webp"
+caption = "Type = and a sum in the address bar: 15% of 240 is 36"
+
+[[screenshots]]
+file = "screenshots/2.webp"
+caption = "Units convert as you type: 5 km in miles"
+
+[[screenshots]]
+file = "screenshots/3.webp"
+caption = "Days until a date, counted from today"
+
+[[screenshots]]
+file = "screenshots/4.webp"
+caption = "255 in hex, in the dark theme"
+
+[[screenshots]]
+file = "screenshots/5.webp"
+caption = "Its settings, and what it may do, in Settings"
